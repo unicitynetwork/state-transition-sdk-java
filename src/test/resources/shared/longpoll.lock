@@ -1,15 +1,15 @@
 # Source lock of src/test/resources/shared/longpoll (vendored byte for byte, never regenerated here).
 source-repo: unicitynetwork/aggregator-go
-source-commit: 09ed2d5c0f88500e004473c9d3e581a762246241
+source-commit: 16c824f928f8c6ea9850de4b1af44decea65f9ee
 source-path: testdata/longpoll
-# source-commit is the head of aggregator-go PR fix/longpoll-invalid-wait-echo-202611020739 (echo.json revision 4); re-pin to the merge commit once merged.
+# source-commit is the merge commit of aggregator-go #277 (golden/v2-nowait.json gains recordBlockNumber).
 # The upstream README carries the checksum table of its five fixture files (there is no JSON manifest). It is vendored
 # unchanged and checked against the files; its own hash is locked here like every other file.
-readme-sha256: 25b43670f5a6bcfe22359891e893489fa90f1a5fea306fbc26261f0e68804af1
+readme-sha256: 69f57a2b712837f4bc2dc6556408f0f47e2fce81e9f979ae59bd4b95bc9830a8
 # <sha256>  <path relative to the vendored directory>, every file including README.md
 b00701917858d6e2671bec24b9f917de5bb53f4303bdeb6e6795b343ca379c35  capability.json
 a9dad238857c6953b3f65b5c8680cd8dda2786bccb85a6c633b47644b6c4cd86  echo.json
 5c36869bef6c9298ed9323b3bc606029ba69690936aa0311a0c6b56136fb331e  golden/batch-nowait.json
-62305006cdf18995f8a02b54863468713f905f09ee2f1eb330f530679b1f35a7  golden/v2-nowait.json
+0f222e367cad1c88ef1023ba06f44097614755182487bcf32796675077166784  golden/v2-nowait.json
 4558bd8047b6fb5f0a00c84a167a0fa8f678c4dd325880e3036c3b033b48cb5e  params.json
-25b43670f5a6bcfe22359891e893489fa90f1a5fea306fbc26261f0e68804af1  README.md
+69f57a2b712837f4bc2dc6556408f0f47e2fce81e9f979ae59bd4b95bc9830a8  README.md
