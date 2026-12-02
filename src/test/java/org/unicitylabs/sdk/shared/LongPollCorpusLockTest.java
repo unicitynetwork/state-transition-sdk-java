@@ -33,7 +33,7 @@ class LongPollCorpusLockTest {
     }
     Map<String, String> actual = LongPollCorpus.actualFiles();
     assertEquals(locked, actual, "vendored file set or contents differ from the lock");
-    assertEquals("09ed2d5c0f88500e004473c9d3e581a762246241", commit);
+    assertEquals("16c824f928f8c6ea9850de4b1af44decea65f9ee", commit);
     assertEquals(readmePin, actual.get("README.md"));
   }
 
