@@ -1,6 +1,7 @@
 package org.unicitylabs.sdk.api;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -11,17 +12,18 @@ import org.unicitylabs.sdk.serializer.json.LongAsStringSerializer;
 import java.util.Objects;
 
 /**
- * Block height response.
+ * Block height response. Fields this version does not know are ignored; the block number is required.
  */
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class BlockHeightResponse {
 
   private final long blockNumber;
 
   @JsonCreator
   private BlockHeightResponse(
-          @JsonProperty("blockNumber") long blockNumber
+          @JsonProperty("blockNumber") Long blockNumber
   ) {
-    this.blockNumber = blockNumber;
+    this.blockNumber = Objects.requireNonNull(blockNumber, "blockNumber cannot be null");
   }
 
   /**
