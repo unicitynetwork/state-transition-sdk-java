@@ -85,6 +85,32 @@ class JsonRpcAggregatorClientWireTest {
     return WireTestSupport.MAPPER.readTree(server.takeRequest().getBody().readUtf8());
   }
 
+  // ---- block height ---------------------------------------------------------------------------
+
+  @Test
+  void theBlockHeightIsReadFromAReplyWithFieldsThisVersionDoesNotKnow() throws Exception {
+    server.enqueue(new MockResponse().setBody(result("{\"blockNumber\":\"123\"}")));
+    assertEquals(123L, WireTestSupport.get(client.getLatestBlockNumber()));
+    server.enqueue(new MockResponse().setBody(result("{\"blockNumber\":\"123\","
+        + "\"commitments\":{\"count\":\"4021\",\"countedThroughBlock\":\"122\"}}")));
+    assertEquals(123L, WireTestSupport.get(client.getLatestBlockNumber()));
+  }
+
+  @Test
+  void theBlockHeightIsZeroBeforeTheFirstFinalizedBlock() throws Exception {
+    server.enqueue(new MockResponse().setBody(result("{\"blockNumber\":null}")));
+    assertEquals(0L, WireTestSupport.get(client.getLatestBlockNumber()));
+  }
+
+  @Test
+  void aReplyWithoutAValidBlockHeightIsAMalformedResponse() {
+    for (String reply : new String[]{"{}", "{\"commitments\":{\"count\":\"4021\"}}",
+        "{\"blockNumber\":\"x\"}"}) {
+      server.enqueue(new MockResponse().setBody(result(reply)));
+      assertInstanceOf(JsonRpcResponseException.class, WireTestSupport.failure(client.getLatestBlockNumber()), reply);
+    }
+  }
+
   // ---- single lookup --------------------------------------------------------------------------
 
   @Test
