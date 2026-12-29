@@ -12,7 +12,8 @@ import org.unicitylabs.sdk.serializer.json.LongAsStringSerializer;
 import java.util.Objects;
 
 /**
- * Block height response. Fields this version does not know are ignored; the block number is required.
+ * Block height response. Fields this version does not know are ignored; the block number field is
+ * required. A null block number means that no block is finalized yet and is read as 0.
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class BlockHeightResponse {
@@ -21,9 +22,9 @@ public class BlockHeightResponse {
 
   @JsonCreator
   private BlockHeightResponse(
-          @JsonProperty("blockNumber") Long blockNumber
+          @JsonProperty(value = "blockNumber", required = true) long blockNumber
   ) {
-    this.blockNumber = Objects.requireNonNull(blockNumber, "blockNumber cannot be null");
+    this.blockNumber = blockNumber;
   }
 
   /**

@@ -27,7 +27,7 @@ public interface AggregatorClient {
   /**
    * Get the latest block number.
    *
-   * @return latest block number
+   * @return latest block number, 0 if no block is finalized yet
    */
   CompletableFuture<Long> getLatestBlockNumber();
 }

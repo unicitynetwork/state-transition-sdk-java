@@ -290,7 +290,7 @@ public class JsonRpcAggregatorClient implements StatusAwareAggregatorClient,
   /**
    * Get the latest block number.
    *
-   * @return latest block number
+   * @return latest block number, 0 if no block is finalized yet
    */
   @Override
   public CompletableFuture<Long> getLatestBlockNumber() {

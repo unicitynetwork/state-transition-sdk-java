@@ -17,6 +17,10 @@ class BlockHeightResponseTest {
   @Test
   void theBlockNumberIsRequired() {
     assertThrows(JsonSerializationException.class, () -> BlockHeightResponse.fromJson("{}"));
-    assertThrows(JsonSerializationException.class, () -> BlockHeightResponse.fromJson("{\"blockNumber\":null}"));
+  }
+
+  @Test
+  void aNullBlockNumberMeansNoFinalizedBlockYet() {
+    assertEquals(0L, BlockHeightResponse.fromJson("{\"blockNumber\":null}").getBlockNumber());
   }
 }
